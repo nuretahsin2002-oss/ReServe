@@ -1,12 +1,14 @@
+const assetUrl = (file: string) => `${import.meta.env.BASE_URL}assets/images/${file}`;
+
 export const ASSETS = {
-  logo: '/assets/images/logo.webp',
-  campusBox: '/assets/images/campus-box.webp',
-  shelterPack: '/assets/images/shelter-pack.webp',
+  logo: assetUrl('logo.webp'),
+  campusBox: assetUrl('campus-box.webp'),
+  shelterPack: assetUrl('shelter-pack.webp'),
   flavors: {
-    achari: '/assets/images/flavor-achari.webp',
-    naga: '/assets/images/flavor-naga.webp',
-    gheeJeera: '/assets/images/flavor-ghee-jeera.webp',
-    murgi: '/assets/images/flavor-murgi.webp',
+    achari: assetUrl('flavor-achari.webp'),
+    naga: assetUrl('flavor-naga.webp'),
+    gheeJeera: assetUrl('flavor-ghee-jeera.webp'),
+    murgi: assetUrl('flavor-murgi.webp'),
   },
 } as const;
 

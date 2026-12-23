@@ -3,31 +3,53 @@ import { useEffect, useState, useCallback } from 'react';
 export type AppRoute = '/' | '/subscribe' | '/recycle' | '/relief';
 
 const VALID_ROUTES: AppRoute[] = ['/', '/subscribe', '/recycle', '/relief'];
+const BASE_PATH = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const USE_HASH_ROUTING = BASE_PATH.length > 0;
 
-export function normalizeRoute(pathname: string): AppRoute {
-  const cleaned = pathname.replace(/\/+$/, '') || '/';
+export function normalizeRoute(rawPath: string): AppRoute {
+  const withoutHash = rawPath.replace(/^#/, '');
+  let stripped = withoutHash;
+  if (BASE_PATH && stripped.startsWith(BASE_PATH)) {
+    stripped = stripped.slice(BASE_PATH.length);
+  }
+  const cleaned = stripped.replace(/\/+$/, '') || '/';
   if (VALID_ROUTES.includes(cleaned as AppRoute)) {
     return cleaned as AppRoute;
   }
   return '/';
 }
 
+function readCurrentRoute(): AppRoute {
+  if (USE_HASH_ROUTING) {
+    if (window.location.hash) {
+      return normalizeRoute(window.location.hash);
+    }
+    return normalizeRoute(window.location.pathname);
+  }
+  return normalizeRoute(window.location.pathname);
+}
+
 export function useRouter() {
-  const [route, setRoute] = useState<AppRoute>(() =>
-    normalizeRoute(window.location.pathname)
-  );
+  const [route, setRoute] = useState<AppRoute>(readCurrentRoute);
 
   useEffect(() => {
-    const onPopState = () => {
-      setRoute(normalizeRoute(window.location.pathname));
+    const syncRoute = () => setRoute(readCurrentRoute());
+    window.addEventListener('popstate', syncRoute);
+    window.addEventListener('hashchange', syncRoute);
+    return () => {
+      window.removeEventListener('popstate', syncRoute);
+      window.removeEventListener('hashchange', syncRoute);
     };
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   const navigate = useCallback((to: AppRoute) => {
     const target = normalizeRoute(to);
-    if (window.location.pathname !== target) {
+    if (USE_HASH_ROUTING) {
+      const nextHash = target === '/' ? '#/' : `#${target}`;
+      if (window.location.hash !== nextHash) {
+        window.location.hash = nextHash;
+      }
+    } else if (window.location.pathname !== target) {
       window.history.pushState({}, '', target);
     }
     setRoute(target);
