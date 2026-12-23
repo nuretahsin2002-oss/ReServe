@@ -77,7 +77,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <li>NSU Gate 1 / Plaza Point · Sun &amp; Wed, 5:30–8:00 PM</li>
               <li>Bashundhara R/A Blocks A–I · Batched Doorstep</li>
               <li className="pt-1 font-mono text-xs text-[#171A17]">
-                WhatsApp Support: +880 1711-004820
+                <a
+                  href="https://wa.me/8801622664739"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-[#1B4327] underline decoration-[#E4E0D6] underline-offset-4 transition-colors"
+                >
+                  WhatsApp Support: +880 1622-664739
+                </a>
               </li>
             </ul>
           </div>

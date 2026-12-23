@@ -200,7 +200,7 @@ export const SubscribePage: React.FC<SubscribePageProps> = ({
       .join(', ');
     const loc = DELIVERY_LOCATIONS.find((l) => l.id === sub.locationId)?.label ?? sub.locationId;
     const text = `Hi ReServe! Confirming ${sub.id} — ${sub.planName} (${flavorSummary}) for ${loc} (${sub.nextDropLabel}). Payable: Tk ${sub.finalPriceBdt}.`;
-    return `https://wa.me/8801711004820?text=${encodeURIComponent(text)}`;
+    return `https://wa.me/8801622664739?text=${encodeURIComponent(text)}`;
   };
 
   return (

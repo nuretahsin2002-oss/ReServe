@@ -1,12 +1,12 @@
 export const ASSETS = {
-  logo: '/assets/aistudio/1798027941201_c2aa2c20.png',
-  campusBox: '/assets/aistudio/1798032378074_edd1e2c6.png',
-  shelterPack: '/assets/aistudio/1798032368503_9bcac210.png',
+  logo: '/assets/images/logo.webp',
+  campusBox: '/assets/images/campus-box.webp',
+  shelterPack: '/assets/images/shelter-pack.webp',
   flavors: {
-    achari: '/assets/aistudio/1798032466769_e8f3c766.png',
-    naga: '/assets/aistudio/1798032451090_0d6afa50.png',
-    gheeJeera: '/assets/aistudio/1798032441111_d4625d2c.png',
-    murgi: '/assets/aistudio/1798032424056_6ea64abc.png',
+    achari: '/assets/images/flavor-achari.webp',
+    naga: '/assets/images/flavor-naga.webp',
+    gheeJeera: '/assets/images/flavor-ghee-jeera.webp',
+    murgi: '/assets/images/flavor-murgi.webp',
   },
 } as const;
 
