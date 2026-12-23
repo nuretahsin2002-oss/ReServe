@@ -1,0 +1,6 @@
+{
+  "name": "ReServe",
+  "description": "5-minute kettle-prep instant bhuna khichuri made from rescued winter vegetables for Bashundhara R/A students and disaster relief.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
