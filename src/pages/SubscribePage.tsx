@@ -13,7 +13,6 @@ import {
   Wallet,
 } from 'lucide-react';
 import {
-  ASSETS,
   Cadence,
   DELIVERY_LOCATIONS,
   DeliveryLocationId,
@@ -27,6 +26,7 @@ import {
   PaymentMethodId,
   PlanId,
   PLANS,
+  WHATSAPP_CATALOG_URL,
 } from '../data/catalog';
 import { ActiveSubscription, useStore } from '../context/StoreContext';
 import { ProductImage } from '../components/ProductImage';
@@ -194,13 +194,8 @@ export const SubscribePage: React.FC<SubscribePageProps> = ({
     setPaymentRef('');
   };
 
-  const buildWhatsappHref = (sub: ActiveSubscription) => {
-    const flavorSummary = FLAVORS.filter((f) => sub.flavorMix[f.id] > 0)
-      .map((f) => `${sub.flavorMix[f.id]}x ${f.shortName}`)
-      .join(', ');
-    const loc = DELIVERY_LOCATIONS.find((l) => l.id === sub.locationId)?.label ?? sub.locationId;
-    const text = `Hi ReServe! Confirming ${sub.id} — ${sub.planName} (${flavorSummary}) for ${loc} (${sub.nextDropLabel}). Payable: Tk ${sub.finalPriceBdt}.`;
-    return `https://wa.me/8801622664739?text=${encodeURIComponent(text)}`;
+  const buildWhatsappHref = (_sub: ActiveSubscription) => {
+    return WHATSAPP_CATALOG_URL;
   };
 
   return (
@@ -568,7 +563,7 @@ export const SubscribePage: React.FC<SubscribePageProps> = ({
                 <h2 className="text-2xl font-semibold text-[#171A17]">
                   01. Choose Cadence &amp; Box Type
                 </h2>
-                <span className="text-xs text-[#5C615B]">All 4 student beachhead plans</span>
+                <span className="text-xs text-[#5C615B]">All 5 student plans</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -578,7 +573,12 @@ export const SubscribePage: React.FC<SubscribePageProps> = ({
                   <div className="grid grid-cols-2 p-1 bg-[#F4F1EA] border border-[#E4E0D6] rounded-lg">
                     <button
                       type="button"
-                      onClick={() => setCadence('weekly')}
+                      onClick={() => {
+                        setCadence('weekly');
+                        if (dietMode === 'hostel-heavy') {
+                          setDietMode('flex');
+                        }
+                      }}
                       className={`py-2.5 px-3 text-sm font-semibold rounded-md transition-colors cursor-pointer ${
                         cadence === 'weekly'
                           ? 'bg-white text-[#171A17] shadow-xs'
@@ -596,7 +596,7 @@ export const SubscribePage: React.FC<SubscribePageProps> = ({
                           : 'text-[#5C615B] hover:text-[#171A17]'
                       }`}
                     >
-                      Monthly (~5% Off)
+                      Monthly (Save)
                     </button>
                   </div>
                 </div>
@@ -620,21 +620,22 @@ export const SubscribePage: React.FC<SubscribePageProps> = ({
                       type="button"
                       onClick={() => setDietMode('flex')}
                       className={`py-2.5 px-3 text-sm font-semibold rounded-md transition-colors cursor-pointer ${
-                        dietMode === 'flex'
+                        dietMode === 'flex' || dietMode === 'hostel-heavy'
                           ? 'bg-white text-[#171A17] shadow-xs'
                           : 'text-[#5C615B] hover:text-[#171A17]'
                       }`}
                     >
-                      Mixed Flex (+Chicken)
+                      Mixed (+Chicken)
                     </button>
                   </div>
                 </div>
               </div>
 
-              {/* 4 Plan Quick Select Cards */}
+              {/* 5 Plan Quick Select Cards with Real Box Images */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {PLANS.map((plan) => {
                   const isSelected = plan.id === selectedPlan.id;
+                  const isWide = plan.id === 'monthly-hostel-heavy';
                   return (
                     <button
                       key={plan.id}
@@ -643,25 +644,48 @@ export const SubscribePage: React.FC<SubscribePageProps> = ({
                         setCadence(plan.cadence);
                         setDietMode(plan.dietMode);
                       }}
-                      className={`text-left p-5 rounded-xl border transition-colors duration-150 cursor-pointer ${
+                      className={`text-left p-4 sm:p-5 rounded-xl border transition-colors duration-150 cursor-pointer flex items-center gap-4 ${
+                        isWide ? 'sm:col-span-2' : ''
+                      } ${
                         isSelected
                           ? 'bg-white border-[#1B4327] ring-1 ring-[#1B4327]'
                           : 'bg-white border-[#E4E0D6] hover:border-[#BDB6A6]'
                       }`}
                     >
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="space-y-1">
-                          <p className="text-xs text-[#5C615B]">{plan.cadenceLabel}</p>
-                          <p className="font-sans text-base font-semibold text-[#171A17]">
-                            {plan.name}
-                          </p>
-                        </div>
-                        <p className="font-mono text-lg font-semibold tabular-nums text-[#171A17] shrink-0">
-                          Tk {plan.priceBdt.toLocaleString()}
-                        </p>
+                      <div className="w-20 h-16 shrink-0 bg-[#F4F1EA] rounded-lg p-1.5 flex items-center justify-center">
+                        <ProductImage
+                          src={plan.image}
+                          alt={plan.name}
+                          fallbackTitle={plan.name}
+                          className="w-full h-full object-contain"
+                        />
                       </div>
-                      <p className="mt-2 text-sm text-[#171A17]">{plan.contentsLabel}</p>
-                      <p className="mt-1 text-xs text-[#5C615B]">{plan.marginNote}</p>
+
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="min-w-0">
+                            <p className="text-xs text-[#5C615B]">
+                              {plan.cadenceLabel}
+                              {plan.popular ? ' · Popular' : ''}
+                            </p>
+                            <p className="font-sans text-base font-semibold text-[#171A17]">
+                              {plan.name}
+                            </p>
+                          </div>
+                          <div className="text-right shrink-0">
+                            {plan.originalPriceBdt && (
+                              <p className="font-mono text-xs tabular-nums line-through text-[#868B85]">
+                                Tk {plan.originalPriceBdt.toLocaleString()}
+                              </p>
+                            )}
+                            <p className="font-mono text-lg font-semibold tabular-nums text-[#171A17]">
+                              Tk {plan.priceBdt.toLocaleString()}
+                            </p>
+                          </div>
+                        </div>
+                        <p className="mt-1 text-sm text-[#171A17]">{plan.contentsLabel}</p>
+                        <p className="mt-0.5 text-xs text-[#5C615B]">{plan.marginNote}</p>
+                      </div>
                     </button>
                   );
                 })}
@@ -1029,14 +1053,16 @@ export const SubscribePage: React.FC<SubscribePageProps> = ({
             <div className="flex items-center gap-4 pb-5 border-b border-[#E4E0D6]">
               <div className="w-20 h-16 shrink-0 bg-[#F4F1EA] rounded-lg p-2 flex items-center justify-center">
                 <ProductImage
-                  src={ASSETS.campusBox}
-                  alt="ReServe Campus Box"
-                  fallbackTitle="Campus Box"
+                  src={selectedPlan.image}
+                  alt={selectedPlan.name}
+                  fallbackTitle={selectedPlan.name}
                   className="w-full h-full object-contain"
                 />
               </div>
               <div>
-                <p className="text-xs text-[#5C615B]">{selectedPlan.cadenceLabel}</p>
+                <p className="text-xs text-[#5C615B]">
+                  {selectedPlan.cadenceLabel} · Origin: {selectedPlan.origin}
+                </p>
                 <h3 className="font-sans text-lg font-semibold text-[#171A17]">
                   {selectedPlan.name}
                 </h3>
@@ -1104,9 +1130,17 @@ export const SubscribePage: React.FC<SubscribePageProps> = ({
 
             {/* Total Calculation */}
             <div className="pt-4 border-t border-[#E4E0D6] space-y-2">
+              {selectedPlan.originalPriceBdt && (
+                <div className="flex items-center justify-between text-xs text-[#5C615B]">
+                  <span>Regular price</span>
+                  <span className="font-mono tabular-nums line-through">
+                    Tk {selectedPlan.originalPriceBdt.toLocaleString()}
+                  </span>
+                </div>
+              )}
               <div className="flex items-center justify-between text-xs text-[#5C615B]">
-                <span>Plan subtotal</span>
-                <span className="font-mono tabular-nums">
+                <span>{selectedPlan.originalPriceBdt ? 'Plan sale price' : 'Plan subtotal'}</span>
+                <span className="font-mono tabular-nums text-[#171A17] font-medium">
                   Tk {selectedPlan.priceBdt.toLocaleString()}
                 </span>
               </div>

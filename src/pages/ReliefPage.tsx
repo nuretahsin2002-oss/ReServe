@@ -14,6 +14,7 @@ import {
   getReliefUnitPrice,
   RELIEF_HUBS,
   RELIEF_TIERS,
+  SHELTER_PACK_DESCRIPTION,
 } from '../data/catalog';
 import { ReliefQuoteRecord, useStore } from '../context/StoreContext';
 import { ProductImage } from '../components/ProductImage';
@@ -99,7 +100,7 @@ export const ReliefPage: React.FC = () => {
           </div>
 
           <p className="text-base text-[#5C615B] leading-relaxed">
-            Engineered for flood shelters and cyclone embankments where cooking fuel and dry space are scarce. Each moisture-barrier burlap sack cooks 50–55 hot, nutrient-dense rescued-vegetable khichuri meals in 10–12 minutes on a single communal stove, with Halotab water purification tablets sealed inside.
+            {SHELTER_PACK_DESCRIPTION}
           </p>
 
           {/* Operational Spec Row */}
@@ -111,7 +112,7 @@ export const ReliefPage: React.FC = () => {
               <p className="font-mono text-lg font-semibold tabular-nums text-[#171A17]">
                 50–55 meals
               </p>
-              <p className="text-xs text-[#5C615B]">10–12 min on 1 chula</p>
+              <p className="text-xs text-[#5C615B]">10–12 min · 60–75% less fuel</p>
             </div>
 
             <div className="bg-white border border-[#E4E0D6] rounded-lg p-4 space-y-1">
@@ -119,19 +120,19 @@ export const ReliefPage: React.FC = () => {
                 <Droplets className="w-3.5 h-3.5 text-[#1B4327]" /> Safe Water Built-In
               </div>
               <p className="font-mono text-lg font-semibold tabular-nums text-[#171A17]">
-                Halotab Kit
+                Halotab (NaDCC)
               </p>
-              <p className="text-xs text-[#5C615B]">Purifies floodwater per pot</p>
+              <p className="text-xs text-[#5C615B]">External tablets per sack</p>
             </div>
 
             <div className="bg-white border border-[#E4E0D6] rounded-lg p-4 space-y-1">
               <div className="flex items-center gap-1.5 text-xs text-[#5C615B]">
-                <Truck className="w-3.5 h-3.5 text-[#1B4327]" /> Ambient Reserve
+                <Truck className="w-3.5 h-3.5 text-[#1B4327]" /> Rescued Winter Veg
               </div>
               <p className="font-mono text-lg font-semibold tabular-nums text-[#171A17]">
-                12 Months
+                3.5–5.5 kg
               </p>
-              <p className="text-xs text-[#5C615B]">Stackable 5 kg sacks</p>
+              <p className="text-xs text-[#5C615B]">Per 5 kg VOT jute sack</p>
             </div>
           </div>
 
@@ -166,8 +167,8 @@ export const ReliefPage: React.FC = () => {
             </div>
 
             <div className="pt-4 border-t border-[#DFD7C5] flex items-center justify-between text-xs text-[#5C615B]">
-              <span>Rescued winter vegetables</span>
-              <span>EX-VAT institutional pricing</span>
+              <span>Country of Origin: Bangladesh</span>
+              <span>Tk 1,650–1,800 EX-VAT</span>
             </div>
           </div>
         </div>

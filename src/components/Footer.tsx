@@ -12,12 +12,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
       <div className="max-w-6xl mx-auto px-5 sm:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[#E4E0D6]">
           <div className="md:col-span-5 space-y-4">
-            <div className="h-10 w-36 overflow-hidden flex items-center">
+            <div className="inline-flex items-center">
               <img
                 src={ASSETS.logo}
                 alt="ReServe"
                 referrerPolicy="no-referrer"
-                className="w-full h-auto object-cover mix-blend-multiply scale-[1.18]"
+                className="h-8 w-auto object-contain"
               />
             </div>
             <p className="text-sm text-[#5C615B] leading-relaxed max-w-sm">
@@ -78,7 +78,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <li>Bashundhara R/A Blocks A–I · Batched Doorstep</li>
               <li className="pt-1 font-mono text-xs text-[#171A17]">
                 <a
-                  href="https://wa.me/8801622664739"
+                  href="https://wa.me/c/8801622664739"
                   target="_blank"
                   rel="noreferrer"
                   className="hover:text-[#1B4327] underline decoration-[#E4E0D6] underline-offset-4 transition-colors"

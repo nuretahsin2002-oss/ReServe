@@ -5,15 +5,18 @@
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-canvas: #FAFAF7;
+  --color-obsidian: #0B0D0C;
+  --color-obsidian-soft: #141715;
+  --color-canvas: #FCFCFA;
   --color-surface: #FFFFFF;
   --color-paper: #F4F1EA;
   --color-kraft: #E8DEC8;
-  --color-ink: #171A17;
+  --color-ink: #121513;
   --color-muted: #5C615B;
   --color-forest: #1B4327;
   --color-forest-hover: #13311C;
-  --color-ochre: #B57D14;
+  --color-emerald-pop: #3FA663;
+  --color-ochre: #BA7E11;
   --color-border: #E4E0D6;
 }
 
@@ -31,11 +34,32 @@
   }
 }
 
+@keyframes slowOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-ring-slow {
+  animation: slowOrbitSpin 90s linear infinite;
+}
+
+.orbit-ring-reverse {
+  animation: slowOrbitSpin 120s linear infinite reverse;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .orbit-ring-slow,
+  .orbit-ring-reverse {
+    animation: none !important;
   }
 }
